@@ -12,38 +12,11 @@ function TasksPage() {
   };
 
   const [tasks, setTasks] = useState(() =>
-    loadFromStorage("taskRewardApp_tasks", [
-      {
-        name: "Complete project proposal",
-        done: false,
-        priority: 1,
-        confidential: false,
-      },
-      {
-        name: "Send weekly report",
-        done: false,
-        priority: 1,
-        confidential: false,
-      },
-      {
-        name: "Update portfolio",
-        done: false,
-        priority: 1,
-        confidential: false,
-      },
-      { name: "Call client", done: false, priority: 1, confidential: false },
-      { name: "Refactor code", done: false, priority: 1, confidential: false },
-    ])
+    loadFromStorage("taskRewardApp_tasks", [])
   );
 
   const [rewards, setRewards] = useState(() =>
-    loadFromStorage("taskRewardApp_rewards", [
-      { name: "Coffee break", accepted: false },
-      { name: "10 min social media", accepted: false },
-      { name: "Watch an episode", accepted: false },
-      { name: "Take a walk outside", accepted: false },
-      { name: "Favorite snack", accepted: false },
-    ])
+    loadFromStorage("taskRewardApp_rewards", [])
   );
 
   const [newTask, setNewTask] = useState("");
