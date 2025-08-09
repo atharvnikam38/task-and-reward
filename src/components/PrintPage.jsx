@@ -8,17 +8,15 @@ function PrintPage() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Try to load the shared data
+    // Try to decode the shared data from the URL token
     try {
-      const data = localStorage.getItem(`share_${token}`);
-      if (data) {
-        const parsed = JSON.parse(data);
-        setShareData(parsed);
-      } else {
-        setError("Shared link not found or expired");
-      }
+      // The token is actually the base64 encoded data
+      const decodedData = atob(token);
+      const parsed = JSON.parse(decodedData);
+      setShareData(parsed);
     } catch (err) {
-      setError("Failed to load shared data");
+      console.error('Failed to decode shared data:', err);
+      setError("Invalid or corrupted shared link");
     }
     setLoading(false);
   }, [token]);
@@ -39,9 +37,9 @@ function PrintPage() {
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="text-center">
           <div className="text-6xl mb-4">⚠️</div>
-          <h1 className="text-2xl font-semibold mb-2">Link Not Found</h1>
+          <h1 className="text-2xl font-semibold mb-2">Invalid Link</h1>
           <p className="text-white/60 mb-4">
-            {error || "This shared link is not valid or has expired."}
+            {error || "This shared link is not valid or corrupted."}
           </p>
           <a
             href="/"

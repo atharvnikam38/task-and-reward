@@ -162,11 +162,6 @@ function TasksPage() {
   };
 
   const generateShareableLink = (priorityFilter = null) => {
-    // Generate a unique token
-    const token =
-      Math.random().toString(36).substring(2, 15) +
-      Math.random().toString(36).substring(2, 15);
-
     // Filter tasks based on priority if specified
     let filteredTasks = tasks;
     let filteredRewards = rewards;
@@ -189,11 +184,11 @@ function TasksPage() {
       priorityFilter,
     };
 
-    // Store in localStorage with token as key
-    localStorage.setItem(`share_${token}`, JSON.stringify(shareData));
-
-    // Generate the shareable URL
-    const shareUrl = `${window.location.origin}/print/${token}`;
+    // Encode the data into the URL
+    const encodedData = btoa(JSON.stringify(shareData));
+    
+    // Generate the shareable URL with data in the URL
+    const shareUrl = `${window.location.origin}/print/${encodedData}`;
 
     // Copy to clipboard and show alert
     navigator.clipboard
